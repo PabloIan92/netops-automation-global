@@ -12,3 +12,6 @@ leads-enriched.json
 # OS & editor artifacts
 .DS_Store
 Thumbs.db
+
+# Rendered demo video
+*.mp4
