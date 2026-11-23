@@ -1,0 +1,14 @@
+# Internal strategy, outreach & lead files (NEVER commit to public repo)
+prospects-*.csv
+*.csv
+linkedin-global-kit.md
+outreach-playbook-global.md
+outreach-launcher.html
+loom-teleprompter.html
+apply-linkedin-profile.mjs
+leads-enriched.json
+*.tmp
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db

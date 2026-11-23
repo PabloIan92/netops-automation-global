@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pablo Laurino — Self-Hosted AI Automation & WISP Operations</title>
+  <meta name="description" content="Own your AI WhatsApp, n8n, Chatwoot, and GoHighLevel stack for under $30/mo. Plus multi-vendor WISP monitoring & Tier-1 support automation. Deployed done-for-you in 7-14 days." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #090b10;
+      --surface: #111520;
+      --surface-2: #171c2b;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f3f5f9;
+      --muted: #9aa4b8;
+      --accent: #38bdf8;
+      --accent-2: #34d399;
+      --warn: #f59e0b;
+      --danger: #f87171;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: radial-gradient(circle at 20% 0%, rgba(56,189,248,0.09), transparent 45%),
+                  radial-gradient(circle at 85% 15%, rgba(52,211,153,0.07), transparent 40%),
+                  var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    a { color: inherit; text-decoration: none; }
+
+    /* Nav */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: blur(12px);
+      background: rgba(9, 11, 16, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 66px;
+    }
+    .brand {
+      font-weight: 800; font-size: 1rem; letter-spacing: -0.02em;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 12px rgba(56,189,248,0.65);
+    }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.92rem;
+      cursor: pointer; border: none; transition: all 0.18s ease;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #0ea5e9, #10b981);
+      color: #041017;
+      box-shadow: 0 6px 22px rgba(14, 165, 233, 0.25);
+    }
+    .btn-primary:hover { transform: translateY(-1px); filter: brightness(1.08); }
+    .btn-ghost {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-ghost:hover { border-color: rgba(56,189,248,0.5); }
+
+    /* Track Switcher */
+    .switcher-wrap { display: flex; justify-content: center; padding-top: 42px; }
+    .switcher {
+      display: inline-flex; gap: 6px; padding: 6px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    }
+    .tab-btn {
+      padding: 10px 20px; border-radius: 9px; font-weight: 600; font-size: 0.9rem;
+      background: transparent; color: var(--muted); border: none; cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .tab-btn.active {
+      background: var(--surface-2); color: var(--text);
+      box-shadow: inset 0 0 0 1px rgba(56,189,248,0.45);
+    }
+
+    /* Hero */
+    .hero { text-align: center; padding: 38px 0 46px; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(52, 211, 153, 0.1); color: var(--accent-2);
+      border: 1px solid rgba(52, 211, 153, 0.28);
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 4.8vw, 3.5rem);
+      font-weight: 800; letter-spacing: -0.035em; line-height: 1.12;
+      max-width: 880px; margin: 0 auto 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero-sub {
+      font-size: 1.12rem; color: var(--muted); max-width: 680px;
+      margin: 0 auto 28px;
+    }
+    .hero-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+
+    /* Proof Strip */
+    .proof-strip {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px;
+      margin: 26px 0 60px;
+    }
+    .proof-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 18px; text-align: center;
+    }
+    .proof-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 1.35rem; font-weight: 700;
+      color: var(--accent); margin-bottom: 4px;
+    }
+    .proof-label { font-size: 0.82rem; color: var(--muted); }
+
+    /* Section Headings */
+    section { padding: 54px 0; border-top: 1px solid var(--border); }
+    .sec-tag {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.78rem;
+      text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent-2);
+      margin-bottom: 8px;
+    }
+    h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .sec-sub { color: var(--muted); max-width: 660px; margin-bottom: 32px; }
+
+    /* 3-Step Grid */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 24px;
+    }
+    .step-num {
+      font-family: 'JetBrains Mono', monospace; font-size: 0.82rem; color: var(--accent);
+      margin-bottom: 10px; display: inline-block;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { font-size: 0.92rem; color: var(--muted); }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 0.93rem; }
+    th, td { padding: 16px 20px; text-align: left; border-bottom: 1px solid var(--border); }
+    th { font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); background: var(--surface-2); }
+    tr:last-child td { border-bottom: none; }
+    .bad { color: var(--danger); }
+    .good { color: var(--accent-2); font-weight: 600; }
+
+    /* ROI Calculator */
+    .calc-box {
+      background: linear-gradient(180deg, var(--surface-2), var(--surface));
+      border: 1px solid rgba(56, 189, 248, 0.28);
+      border-radius: var(--radius); padding: 28px;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 28px; align-items: center;
+    }
+    .slider-group { margin-bottom: 18px; }
+    .slider-label { display: flex; justify-content: space-between; font-size: 0.92rem; margin-bottom: 8px; }
+    .slider-label strong { font-family: 'JetBrains Mono', monospace; color: var(--accent); }
+    input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    .calc-output {
+      background: rgba(9,11,16,0.65); border: 1px solid var(--border);
+      border-radius: 12px; padding: 22px;
+    }
+    .calc-stat { margin-bottom: 14px; }
+    .calc-stat:last-child { margin-bottom: 0; }
+    .calc-stat span { display: block; font-size: 0.8rem; color: var(--muted); }
+    .calc-stat strong {
+      font-family: 'JetBrains Mono', monospace; font-size: 1.65rem; color: var(--accent-2);
+    }
+
+    /* Pricing */
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px; display: flex; flex-direction: column;
+    }
+    .price-card.featured {
+      border-color: rgba(56,189,248,0.55);
+      background: linear-gradient(180deg, rgba(14,165,233,0.08), var(--surface));
+    }
+    .price-tag { font-family: 'JetBrains Mono', monospace; font-size: 1.8rem; font-weight: 800; margin: 12px 0 4px; }
+    .price-note { font-size: 0.84rem; color: var(--muted); margin-bottom: 18px; }
+    .price-list { list-style: none; margin-bottom: 24px; flex: 1; }
+    .price-list li {
+      font-size: 0.9rem; color: #d1d8e5; padding: 7px 0;
+      border-bottom: 1px dashed rgba(255,255,255,0.07);
+    }
+    .price-list li:last-child { border-bottom: none; }
+
+    /* Guarantee & Form */
+    .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
+    .guarantee-box {
+      background: rgba(52, 211, 153, 0.06); border: 1px solid rgba(52, 211, 153, 0.3);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .form-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .field { margin-bottom: 14px; }
+    .field label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%; padding: 11px 13px; border-radius: 9px;
+      background: var(--bg); border: 1px solid var(--border); color: var(--text);
+      font-size: 0.94rem;
+    }
+    .field input:focus, .field select:focus { outline: none; border-color: var(--accent); }
+    .hidden { display: none; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 0;
+      font-size: 0.85rem; color: var(--muted);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .proof-strip, .grid-3, .pricing-grid, .calc-box, .cta-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        Pablo Laurino · Automation &amp; NetOps
+      </div>
+      <div class="nav-links">
+        <a href="#how">Process</a>
+        <a href="#compare">SaaS vs Owned</a>
+        <a href="#calculator">ROI Calc</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#audit" class="btn btn-primary" style="padding:8px 16px;">Book 15-Min Audit</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Track Switcher -->
+    <div class="switcher-wrap">
+      <div class="switcher" role="tablist">
+        <button class="tab-btn active" id="tab-agency" onclick="setTrack('agency')">Agencies &amp; SMBs (WhatsApp / GHL / n8n)</button>
+        <button class="tab-btn" id="tab-wisp" onclick="setTrack('wisp')">WISPs &amp; ISPs (MikroTik / UniFi / NOC)</button>
+      </div>
+    </div>
+
+    <!-- HERO: AGENCY TRACK -->
+    <div id="hero-agency" class="hero">
+      <div class="badge">SELF-HOSTED · GDPR-OWNED · LIVE IN 7 DAYS</div>
+      <h1>Own Your AI WhatsApp &amp; GHL Stack. Cut <span>$1,000/mo SaaS Fees</span> to Under $30/mo.</h1>
+      <p class="hero-sub">
+        Done-for-you n8n + Chatwoot + official Meta WhatsApp Cloud API deployed on your own VPS and synced to GoHighLevel. Sub-60-second AI lead qualification with zero per-seat markup.
+      </p>
+      <div class="hero-actions">
+        <a href="#audit" class="btn btn-primary">Request 90-Sec Architecture Demo</a>
+        <a href="case-study-self-hosted-bot.pdf" download class="btn btn-ghost">↓ 1-Page Case Study (PDF)</a>
+        <a href="https://github.com/PabloIan92/customerservice-sales-bot-skill" target="_blank" class="btn btn-ghost">Inspect Open-Source Architecture →</a>
+      </div>
+    </div>
+
+    <!-- HERO: WISP TRACK -->
+    <div id="hero-wisp" class="hero hidden">
+      <div class="badge">MTCNA · 3× UNIFI PRO · LIVE IN 14 DAYS</div>
+      <h1>Catch Tower Outages Before Subscribers Call. Deflect <span>40%+ Tier-1 Tickets</span> Automatically.</h1>
+      <p class="hero-sub">
+        Multi-vendor monitoring across MikroTik, Ubiquiti/UISP, Netonix, and GPON OLTs paired with an automated Tier-1 support bot. Zero hardware swaps, deployed done-for-you in 14 days.
+      </p>
+      <div class="hero-actions">
+        <a href="#audit" class="btn btn-primary">Book 15-Min Network Ops Audit</a>
+        <a href="case-study-wisp-ops.pdf" download class="btn btn-ghost">↓ WISP Ops Case Study (PDF)</a>
+        <a href="https://github.com/PabloIan92/isp-network-monitor" target="_blank" class="btn btn-ghost">View isp-network-monitor on GitHub →</a>
+      </div>
+    </div>
+
+    <!-- PROOF STRIP -->
+    <div class="proof-strip">
+      <div class="proof-card">
+        <div class="proof-num">7+ Yrs</div>
+        <div class="proof-label">Production Telecom &amp; Automation Ops</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">6,000+</div>
+        <div class="proof-label">Subscriber ISP Workflow Experience</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">&lt;$30/mo</div>
+        <div class="proof-label">Verified VPS Infra Cost (Zero Lock-In)</div>
+      </div>
+      <div class="proof-card">
+        <div class="proof-num">Certified</div>
+        <div class="proof-label">GoHighLevel L1/L2 · MTCNA · 3× UniFi Pro</div>
+      </div>
+    </div>
+
+    <!-- 3-STEP DFY PROCESS -->
+    <section id="how">
+      <div class="sec-tag">Zero Engineering Headaches</div>
+      <h2>Done-For-You Deployment in 3 Clean Steps</h2>
+      <p class="sec-sub">You do not manage Docker containers, webhook retries, or broken Meta templates. You join one short kickoff call and get a production-tested system you fully own.</p>
+      <div class="grid-3">
+        <div class="card">
+          <span class="step-num">01 / DAY 1</span>
+          <h3>30-Minute Workflow &amp; Stack Audit</h3>
+          <p>We map your current SaaS bills, CRM pipelines (GoHighLevel, HubSpot, ISP billing), or network gear (MikroTik/Ubiquiti) and define exact deflection &amp; ROI targets.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">02 / DAYS 2–6</span>
+          <h3>Private VPS Build &amp; API Wiring</h3>
+          <p>I deploy hardened n8n, Chatwoot, official WhatsApp Cloud API, and/or multi-vendor polling directly on your own US/EU server with full credentials and backups.</p>
+        </div>
+        <div class="card">
+          <span class="step-num">03 / DAY 7–14</span>
+          <h3>50-Chat Stress Test &amp; Handover</h3>
+          <p>We test real edge cases, human agent takeover, and alerting thresholds live. Includes clean runbooks and a 15-minute operator handover video.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPARISON TABLE -->
+    <section id="compare">
+      <div class="sec-tag">Why Teams Switch</div>
+      <h2>Rented SaaS Stack vs. Your Owned Self-Hosted Engine</h2>
+      <p class="sec-sub">Stop paying recurring per-agent and per-task taxes every time your agency or subscriber base grows.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Dimension</th>
+              <th>Typical Rented Stack (ManyChat + Zapier + Intercom)</th>
+              <th>Your Owned Stack (VPS + n8n + Chatwoot + Cloud API)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Monthly Software Bill</td>
+              <td class="bad">$500 – $1,500+ / month (scales up painfully)</td>
+              <td class="good">&lt;$30 / month flat VPS (unlimited executions)</td>
+            </tr>
+            <tr>
+              <td>GDPR &amp; Data Sovereignty</td>
+              <td class="bad">Multi-tenant third-party clouds</td>
+              <td class="good">100% isolated on your US/EU server</td>
+            </tr>
+            <tr>
+              <td>Per-Seat Inbox Tax</td>
+              <td class="bad">$49 – $99 per human agent / month</td>
+              <td class="good">$0 per seat in Chatwoot shared inbox</td>
+            </tr>
+            <tr>
+              <td>Custom Logic &amp; APIs</td>
+              <td class="bad">Rigid visual limits, fragile retries</td>
+              <td class="good">Full JS/Python nodes, webhooks &amp; GHL/ISP sync</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SAVINGS CALCULATOR -->
+    <section id="calculator">
+      <div class="sec-tag">Interactive Math</div>
+      <h2>Calculate Your 12-Month Savings</h2>
+      <p class="sec-sub">Slide to match your current monthly chatbot, automation, or repetitive support spend.</p>
+      <div class="calc-box">
+        <div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Current SaaS / Bot / Zapier Spend (USD/mo)</span>
+              <strong id="saasVal">$650/mo</strong>
+            </div>
+            <input type="range" id="saasRange" min="150" max="2500" step="50" value="650" oninput="updateCalc()" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-label">
+              <span>Manual Support / Ops Hours Saved per Week</span>
+              <strong id="hrsVal">12 hrs/wk</strong>
+            </div>
+            <input type="range" id="hrsRange" min="4" max="60" step="2" value="12" oninput="updateCalc()" />
+          </div>
+          <p style="font-size:0.84rem; color:var(--muted);">Assumes $30/mo dedicated VPS hosting and $25/hr blended support labor value.</p>
+        </div>
+        <div class="calc-output">
+          <div class="calc-stat">
+            <span>Direct SaaS Savings (12 Months)</span>
+            <strong id="outSaas">$7,440</strong>
+          </div>
+          <div class="calc-stat">
+            <span>Total Operational Value Unlocked / Year</span>
+            <strong id="outTotal">$23,040</strong>
+          </div>
+          <div class="calc-stat">
+            <span>Estimated Setup Payback</span>
+            <strong id="outPayback">~3.2 weeks</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <div class="sec-tag">Transparent USD Pricing</div>
+      <h2>Pick the Engagement That Matches Your Stage</h2>
+      <p class="sec-sub">Fixed scope, no hidden per-message markups. Founding partner discount (25% off setup) available for the first 3 international case-study slots this month.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="sec-tag">Tier 1 · Fast Sprint</div>
+          <h3>Automation / GHL Sprint</h3>
+          <div class="price-tag">$1,200</div>
+          <div class="price-note">One-time fixed delivery (5–7 days)</div>
+          <ul class="price-list">
+            <li>1 core n8n / GoHighLevel / API workflow</li>
+            <li>Self-hosted VPS provisioning or migration</li>
+            <li>Error handling, retries &amp; webhook normalization</li>
+            <li>Documentation + 15-min Loom handover</li>
+          </ul>
+          <a href="#audit" class="btn btn-ghost">Book Sprint Audit</a>
+        </div>
+
+        <div class="price-card featured">
+          <div class="sec-tag">Tier 2 · Most Popular</div>
+          <h3>Self-Hosted AI WhatsApp Engine</h3>
+          <div class="price-tag">$2,200</div>
+          <div class="price-note">+ optional $400/mo care &amp; optimization</div>
+          <ul class="price-list">
+            <li>n8n + Chatwoot + Official WhatsApp Cloud API</li>
+            <li>Sub-60s AI lead qualification &amp; GHL/CRM sync</li>
+            <li>1-click human operator handoff inbox ($0/seat)</li>
+            <li>100% GDPR data sovereignty on your VPS</li>
+            <li><strong>7-Day Stress-Test Guarantee</strong></li>
+          </ul>
+          <a href="#audit" class="btn btn-primary">Claim Founding Slot</a>
+          <a href="case-study-self-hosted-bot.pdf" download class="btn btn-ghost" style="margin-top:10px; font-size:0.84rem; padding:9px 14px;">↓ Self-Hosted AI Case Study (PDF)</a>
+        </div>
+
+        <div class="price-card">
+          <div class="sec-tag">Tier 3 · WISP Full Ops</div>
+          <h3>Autonomous WISP Ops Stack</h3>
+          <div class="price-tag">$3,000</div>
+          <div class="price-note">+ $500/mo NOC monitoring &amp; support</div>
+          <ul class="price-list">
+            <li>Multi-vendor monitor (MikroTik, UniFi, Netonix, OLT)</li>
+            <li>Sub-2-min Telegram / Slack outage alerts</li>
+            <li>Tier-1 subscriber support bot (WhatsApp/Web)</li>
+            <li>Billing/CRM API webhook integration</li>
+            <li><strong>14-Day Live Deployment Guarantee</strong></li>
+          </ul>
+          <a href="#audit" class="btn btn-ghost">Audit My WISP Network</a>
+          <a href="case-study-wisp-ops.pdf" download class="btn btn-ghost" style="margin-top:10px; font-size:0.84rem; padding:9px 14px;">↓ WISP Ops Case Study (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- GUARANTEE + LEAD CAPTURE -->
+    <section id="audit">
+      <div class="cta-grid">
+        <div class="guarantee-box">
+          <div class="sec-tag">Zero-Risk Guarantee</div>
+          <h2>Performance-Backed Delivery</h2>
+          <p style="color:#d1d8e5; margin: 12px 0 18px;">
+            <strong>Agencies &amp; SMBs:</strong> Your self-hosted AI WhatsApp + CRM engine goes live on your VPS in 7 days and passes a 50-conversation stress test with zero SaaS markup, or you get a 100% refund.
+          </p>
+          <p style="color:#d1d8e5; margin-bottom: 18px;">
+            <strong>WISPs &amp; ISPs:</strong> Sub-2-minute multi-vendor outage alerting and ≥40% Tier-1 repetitive ticket deflection within 30 days, or I keep optimizing free until it hits target (or 50% setup refund).
+          </p>
+          <p style="font-size:0.86rem; color:var(--muted);">
+            Direct email: <a href="mailto:pabloianlaurino@gmail.com" style="color:var(--accent);">pabloianlaurino@gmail.com</a> · GitHub: <a href="https://github.com/PabloIan92" target="_blank" style="color:var(--accent);">@PabloIan92</a>
+          </p>
+        </div>
+
+        <div class="form-box">
+          <h3 style="margin-bottom:6px;">Request Your 90-Sec Loom &amp; 15-Min Audit</h3>
+          <p style="font-size:0.88rem; color:var(--muted); margin-bottom:18px;">Tell me your stack and I will reply within 24 hours with a tailored architecture breakdown.</p>
+          <form onsubmit="submitAudit(event)">
+            <div class="field">
+              <label for="name">Your Name</label>
+              <input id="name" type="text" required placeholder="Alex Morgan" />
+            </div>
+            <div class="field">
+              <label for="email">Work Email</label>
+              <input id="email" type="email" required placeholder="alex@youragency.com" />
+            </div>
+            <div class="field">
+              <label for="segment">Primary Focus</label>
+              <select id="segment">
+                <option value="Agency / SMB Self-Hosted WhatsApp + GHL/n8n">Agency / SMB — Self-Hosted WhatsApp + GHL / n8n</option>
+                <option value="WISP / ISP Monitoring & L1 Automation">WISP / ISP — Multi-Vendor Monitoring &amp; L1 Support Bot</option>
+                <option value="Custom Automation / API Sprint">Custom Automation / API / Apps Script Sprint</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="spend">Current Monthly SaaS Spend or Subscriber Count</label>
+              <input id="spend" type="text" required placeholder="e.g. $800/mo on bots & Zapier, or 2,500 WISP subs" />
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%;">Send Audit Request →</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container">
+    <div>© 2026 Pablo Ian Laurino · Remote Systems Integration &amp; Automation Engineering (US / UK / EU / Global)</div>
+    <div>
+      <a href="case-study-self-hosted-bot.pdf" download style="margin-right:16px; color:var(--accent);">AI Bot Case Study (PDF)</a>
+      <a href="case-study-wisp-ops.pdf" download style="margin-right:16px; color:var(--accent-2);">WISP Ops Case Study (PDF)</a>
+      <a href="https://github.com/PabloIan92" target="_blank" style="margin-right:16px;">GitHub</a>
+      <a href="https://www.linkedin.com/in/pablo-ian-laurino-263aa5145/" target="_blank">LinkedIn</a>
+    </div>
+  </footer>
+
+  <script>
+    function setTrack(track) {
+      document.getElementById('tab-agency').classList.toggle('active', track === 'agency');
+      document.getElementById('tab-wisp').classList.toggle('active', track === 'wisp');
+      document.getElementById('hero-agency').classList.toggle('hidden', track !== 'agency');
+      document.getElementById('hero-wisp').classList.toggle('hidden', track !== 'wisp');
+    }
+
+    function updateCalc() {
+      const saas = Number(document.getElementById('saasRange').value);
+      const hrs = Number(document.getElementById('hrsRange').value);
+      document.getElementById('saasVal').textContent = '$' + saas.toLocaleString() + '/mo';
+      document.getElementById('hrsVal').textContent = hrs + ' hrs/wk';
+
+      const annualSaasSavings = Math.max(0, (saas - 30) * 12);
+      const annualLaborValue = hrs * 52 * 25;
+      const totalValue = annualSaasSavings + annualLaborValue;
+      const weeklyGain = (totalValue / 52);
+      const paybackWeeks = (2200 / weeklyGain).toFixed(1);
+
+      document.getElementById('outSaas').textContent = '$' + annualSaasSavings.toLocaleString();
+      document.getElementById('outTotal').textContent = '$' + totalValue.toLocaleString();
+      document.getElementById('outPayback').textContent = '~' + paybackWeeks + ' weeks';
+    }
+
+    function submitAudit(e) {
+      e.preventDefault();
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const segment = document.getElementById('segment').value;
+      const spend = document.getElementById('spend').value;
+      const subject = encodeURIComponent('[Audit Request] ' + segment + ' - ' + name);
+      const body = encodeURIComponent(
+        'Hi Pablo,\n\n' +
+        'Name: ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Focus: ' + segment + '\n' +
+        'Current SaaS Spend / Scale: ' + spend + '\n\n' +
+        'Looking forward to the 90-second architecture breakdown.'
+      );
+      window.location.href = 'mailto:pabloianlaurino@gmail.com?subject=' + subject + '&body=' + body;
+    }
+
+    updateCalc();
+  </script>
+</body>
+</html>
