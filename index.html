@@ -210,6 +210,8 @@
       border-bottom: 1px dashed rgba(255,255,255,0.07);
     }
     .price-list li:last-child { border-bottom: none; }
+    .blueprint-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .offer-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
 
     /* Guarantee & Form */
     .cta-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 26px; align-items: start; }
@@ -238,7 +240,7 @@
     }
 
     @media (max-width: 860px) {
-      .proof-strip, .grid-3, .pricing-grid, .calc-box, .cta-grid { grid-template-columns: 1fr; }
+      .proof-strip, .grid-3, .pricing-grid, .blueprint-grid, .calc-box, .cta-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -471,6 +473,83 @@
           </ul>
           <a href="#audit" class="btn btn-ghost">Audit My WISP Network</a>
           <a href="case-study-wisp-ops.pdf" download class="btn btn-ghost" style="margin-top:10px; font-size:0.84rem; padding:9px 14px;">↓ WISP Ops Case Study (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 72-HOUR PILOTS & WHITE-LABEL PARTNER -->
+    <section id="pilots">
+      <div class="sec-tag">Start With a Defined Scope</div>
+      <h2>72-Hour Fixed-Price Pilots &amp; White-Label Partner</h2>
+      <p class="sec-sub">Choose a focused production pilot or add an experienced technical partner behind your agency brand.</p>
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="sec-tag">Pilot A · USD Fixed · 72h</div>
+          <h3>Agency Reliability &amp; Self-Host Sprint</h3>
+          <div class="price-tag">$650</div>
+          <div class="price-note">One workflow, migrated and hardened in 72 hours</div>
+          <ul class="price-list">
+            <li>Migrate one critical Zapier, Make, or GHL workflow to self-hosted n8n + Docker</li>
+            <li>Add validation, retries, and failure alerts</li>
+            <li>Receive an architecture brief and handover walkthrough</li>
+          </ul>
+        </div>
+        <div class="price-card featured">
+          <div class="sec-tag">Pilot B · USD Fixed · 72h</div>
+          <h3>WISP NOC &amp; WhatsApp Triage Pilot</h3>
+          <div class="price-tag">$750</div>
+          <div class="price-note">One live triage flow in 72 hours</div>
+          <ul class="price-list">
+            <li>Connect MikroTik, Ubiquiti, or GPON alerts to L1 triage</li>
+            <li>Route WhatsApp conversations through Chatwoot with human handoff</li>
+            <li>Receive a Docker Compose stack and operator runbook</li>
+          </ul>
+        </div>
+        <div class="price-card">
+          <div class="sec-tag">Under NDA · Agency Delivery</div>
+          <h3>White-Label Partner</h3>
+          <div class="price-tag">$2,200–$3,500<span style="font-size:0.9rem; color:var(--muted);">/mo</span></div>
+          <div class="price-note">Dedicated technical capacity under your brand</div>
+          <ul class="price-list">
+            <li>Priority support for complex client workflows</li>
+            <li>Ongoing n8n, Docker, FastAPI, and GHL engineering</li>
+            <li>Discreet delivery with a defined response SLA</li>
+          </ul>
+        </div>
+      </div>
+      <div class="offer-actions">
+        <a href="./Offer_72h_Pilots_and_WhiteLabel_Partner.pdf" class="btn btn-primary">View Pilot &amp; Partner Offer (PDF)</a>
+        <a href="#audit" class="btn btn-ghost">Discuss Your Pilot</a>
+      </div>
+    </section>
+
+    <!-- READY-TO-DEPLOY BLUEPRINTS -->
+    <section id="blueprints">
+      <div class="sec-tag">Build It on Your Own Server</div>
+      <h2>Ready-to-Deploy Docker Blueprints</h2>
+      <p class="sec-sub">Get the deployment materials for a self-hosted customer operations stack or an autonomous WISP NOC.</p>
+      <div class="blueprint-grid">
+        <div class="price-card">
+          <div class="sec-tag">Customer Operations</div>
+          <h3>WhatsApp AI &amp; Customer Ops Stack</h3>
+          <div class="price-tag">$79 USD</div>
+          <div class="price-note">Self-hosted infrastructure target: &lt;$30/mo</div>
+          <ul class="price-list">
+            <li>Docker blueprint for WhatsApp AI and customer operations</li>
+            <li>Own the stack and avoid per-seat software markup</li>
+          </ul>
+          <a href="https://pablian.gumroad.com/l/aahaqz" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get the WhatsApp Blueprint</a>
+        </div>
+        <div class="price-card">
+          <div class="sec-tag">Network Operations</div>
+          <h3>WISP Autonomous NOC-in-a-Box</h3>
+          <div class="price-tag">$199 USD</div>
+          <div class="price-note">MikroTik + FastAPI + Docker</div>
+          <ul class="price-list">
+            <li>Docker blueprint for multi-vendor network monitoring</li>
+            <li>Build alerting and operational triage into your own environment</li>
+          </ul>
+          <a href="https://pablian.gumroad.com/l/iotuy" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Get the WISP Blueprint</a>
         </div>
       </div>
     </section>
