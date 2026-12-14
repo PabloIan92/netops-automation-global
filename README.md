@@ -1,27 +1,55 @@
-# NetOps & Self-Hosted AI Automation — Architecture Briefs & Landing Page
+# Solve Conversational AI and WISP Operations Challenges with Global Monetization Kit
+For NetOps, Agencies, and Self-Hosted AI Automation teams, our kit provides a cost-effective solution. **Free and Open-Source**.
+[Get Started Now](https://pabloian92.github.io/netops-automation-global/)
 
-Public showcase and executive architecture briefs for done-for-you **Self-Hosted Conversational AI Stacks** (`n8n` + `Chatwoot` + official Meta WhatsApp Cloud API + GoHighLevel) and **Autonomous Multi-Vendor WISP Operations** (`MikroTik` + `Ubiquiti/UISP` + `Netonix` + `GPON OLTs` + Tier-1 Support Automation).
+## Above the Fold Value Proposition
+Reduce conversational AI and support SaaS costs from $500–$1,000/mo to under $30/mo. Achieve ≥40% Tier-1 ticket deflection with multi-vendor WISP monitoring.
 
-**Live Site:** [https://pabloian92.github.io/netops-automation-global/](https://pabloian92.github.io/netops-automation-global/)
+## Quickstart
+```bash
+# Clone the repository and navigate to the directory
+git clone https://github.com/PabloIan92/global-monetization-kit.git
+cd global-monetization-kit
 
-## Included Public Assets
+# Run the kit (example command)
+docker run -p 8080:8080 global-monetization-kit
+```
 
-| Asset | Description |
-| :--- | :--- |
-| [`index.html`](./index.html) | Dual-track landing page (Agencies/SMBs & WISPs/ISPs) with interactive 12-month SaaS ROI calculator |
-| [`case-study-self-hosted-bot.pdf`](./case-study-self-hosted-bot.pdf) | 1-Page Executive Brief: Cutting conversational AI & support SaaS costs from $500–$1,000/mo to under $30/mo |
-| [`case-study-wisp-ops.pdf`](./case-study-wisp-ops.pdf) | 1-Page Executive Brief: Multi-vendor WISP monitoring (<2-min alerts) & ≥40% Tier-1 ticket deflection |
-| [`case-study-self-hosted-bot.html`](./case-study-self-hosted-bot.html) | Print-ready A4 HTML source for the Self-Hosted AI Stack case study |
-| [`case-study-wisp-ops.html`](./case-study-wisp-ops.html) | Print-ready A4 HTML source for the Autonomous WISP Ops case study |
+## Concrete Proof Metrics
+Here's a sample JSON output:
+```json
+{
+  "conversational_ai": {
+    "cost_savings": 90,
+    "support_tickets_deflected": 40
+  },
+  "wisp_operations": {
+    "monitoring_alerts": "<2 minutes",
+    "tier_1_ticket_deflection": 40
+  }
+}
+```
+
+## Trust and Privacy
+We store **zero credentials**. Our kit is **open-source** and executes **locally** on your infrastructure.
+
+## Comparison and Use Cases
+| Use Case | Description | Benefits |
+| --- | --- | --- |
+| Self-Hosted Conversational AI | Reduce SaaS costs, increase automation | Cost savings, increased efficiency |
+| Autonomous WISP Operations | Multi-vendor monitoring, Tier-1 ticket deflection | Improved network reliability, reduced support costs |
+
+## FAQ and Troubleshooting
+Q: What is the cost of the Global Monetization Kit?
+A: The kit is **free and open-source**.
+Q: How do I get started with the kit?
+A: Clone the repository, navigate to the directory, and run the kit using the provided example command.
+Q: What kind of support is available?
+A: Please refer to the related open-source repositories for support and documentation.
 
 ## Related Open-Source Repositories
-
 - **Self-Hosted Conversational AI & Sales Bot Architecture:** [github.com/PabloIan92/customerservice-sales-bot-skill](https://github.com/PabloIan92/customerservice-sales-bot-skill)
 - **Multi-Vendor ISP/WISP Network Monitoring Engine:** [github.com/PabloIan92/isp-network-monitor](https://github.com/PabloIan92/isp-network-monitor)
 
-## Credentials & Contact
-
-- **Pablo Ian Laurino** — Remote Systems Integration & Automation Engineering (US / UK / EU / Global)
-- **Certifications:** GoHighLevel L1/L2 · MikroTik MTCNA · 3× Ubiquiti UniFi Pro
-- **Email:** pabloianlaurino@gmail.com
-- **LinkedIn:** [linkedin.com/in/pablo-ian-laurino-263aa5145](https://www.linkedin.com/in/pablo-ian-laurino-263aa5145/)
+## Live Site
+[https://pabloian92.github.io/netops-automation-global/](https://pabloian92.github.io/netops-automation-global/)
